@@ -14,7 +14,6 @@ const mapQuery = encodeURIComponent(
 );
 const mapEmbed = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
 const mapLink = `https://maps.google.com/?q=${mapQuery}`;
-const showHerbstlager = false;
 
 const ponyclub = offers.find((o) => o.id === "ponyclub")!;
 const reitlager = offers.find((o) => o.id === "reitlager")!;
@@ -47,58 +46,98 @@ const serviceOffers = offers.filter(
     </div>
   </section>
 
-  <!-- Set to true to show the Herbstlager announcement again. -->
-  {showHerbstlager && <section class="section" id="aktuelles">
+  <!-- ===================== AKTUELLES ===================== -->
+  <section class="section section--tint" id="aktuelles">
     <div class="container">
       <div class="event reveal">
-        <div>
-          <span class="eyebrow" style="color:var(--burgundy)">
+        <div class="event__main">
+          <span class="eyebrow">
             <Icon name="calendar" size={15} /> Aktuelles
           </span>
-          <h2>Herbst-Reitlager 2026</h2>
+          <h2 class="event__title">
+            <img
+              src={`${base}/images/sportferien-titel.png`}
+              alt="Sportferien-Reitlager für Kinder"
+              width="479"
+              height="153"
+            />
+          </h2>
           <p class="event__lead">
             Erlebe eine unvergessliche Woche rund um Pferde, Spiel und Spass in
-            den Herbstferien – mit zweimal täglich Reiten und einem
-            altersgerechten, abwechslungsreichen Programm.
+            den Sportferien. Auf spielerische Weise lernen die Kinder den
+            angstfreien Umgang mit den Ponys und das Reiten kennen.
           </p>
+
           <ul class="event__meta">
             <li>
               <Icon name="calendar" size={19} />
-              <span>12. – 16. Oktober 2026, Montag – Freitag</span>
+              <span>22. – 26. Februar 2027, Montag – Freitag</span>
             </li>
             <li>
               <Icon name="clock" size={19} />
               <span>täglich 09:00 – 17:00 Uhr</span>
             </li>
             <li>
-              <Icon name="info" size={19} />
-              <span>Freitag 16:30 Uhr Apéro für Kinder und Eltern</span>
-            </li>
-            <li>
-              <Icon name="shield" size={19} />
-              <span>Durchführung ab 8 verbindlichen Buchungen</span>
+              <Icon name="users" size={19} />
+              <span>Durchführung ab 5 verbindlichen Buchungen</span>
             </li>
           </ul>
+
+          <div class="event__program">
+            <h3>Das erwartet die Kinder</h3>
+            <ul>
+              <li><Icon name="check" size={16} /> 2× täglich Reiten</li>
+              <li><Icon name="check" size={16} /> Spiele mit viel Bewegung</li>
+              <li>
+                <Icon name="check" size={16} /> Kindergerechtes Grundwissen
+                über Pferde
+              </li>
+              <li>
+                <Icon name="check" size={16} /> Alters- und niveaugerechtes
+                Programm
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <div class="event__side">
+        <aside class="event__side">
+          <p class="event__deadline">
+            <Icon name="calendar" size={15} /> Anmeldeschluss 15. Februar 2027
+          </p>
           <p class="price-tag">
-            <small>Kosten pro Person</small>
+            <small>Kosten pro Kind</small>
             CHF 550.–
           </p>
+          <p class="event__price-note">Inkl. Mittagessen und Zvieri</p>
           <ul>
-            <li><Icon name="check" size={16} /> 2× täglich Reiten</li>
-            <li><Icon name="check" size={16} /> Inkl. Mittagessen & Zvieri</li>
-            <li><Icon name="check" size={16} /> Spiele, Bewegung & Grundwissen</li>
-            <li><Icon name="check" size={16} /> Wettergerechte Kleidung mitbringen</li>
+            <li>
+              <Icon name="check" size={16} /> Barzahlung bei verbindlicher
+              Buchung
+            </li>
+            <li>
+              <Icon name="check" size={16} /> Freitag, 16:30 Uhr Apéro für
+              Kinder & Eltern
+            </li>
+            <li>
+              <Icon name="check" size={16} /> Wettergerechte Kleidung &
+              Ersatzkleidung mitbringen
+            </li>
+            <li>
+              <Icon name="check" size={16} /> Findet das Lager nicht statt,
+              erstatten wir den Betrag bar zurück
+            </li>
           </ul>
           <a class="btn btn--accent" href={reitlager.cta!.href}>
             <Icon name="phone" size={16} /> {reitlager.cta!.label}
           </a>
-        </div>
+          <p class="event__contact-note">
+            Anmeldung direkt im Stall oder telefonisch unter
+            <a href={site.phoneStable.href}>{site.phoneStable.label}</a>.
+          </p>
+        </aside>
       </div>
     </div>
-  </section>}
+  </section>
 
   <!-- ===================== ÜBER UNS ===================== -->
   <section class="section" id="ueber-uns">

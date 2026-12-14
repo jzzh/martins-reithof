@@ -58,6 +58,32 @@ const photos: Photo[] = [
         ))}
       </div>
 
+      <div class="hof-event">
+        <h2 class="hof-event__title">Samichlaus</h2>
+
+        <div class="hof-event__grid">
+          <figure class="hof-event__figure">
+            <img
+              src={`${base}/images/hof/samichlaus.jpeg`}
+              alt="Samichlaus und Schmutzli mit zwei Ponys auf dem Hof – Martin's Reithof"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Samichlaus und Schmutzli mit den Ponys</figcaption>
+          </figure>
+
+          <figure class="hof-event__figure">
+            <img
+              src={`${base}/images/hof/schmutzli.jpeg`}
+              alt="Schmutzli überreicht dem Samichlaus ein Päckchen mit Guetzli – Martin's Reithof"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Samichlaus und Schmutzli</figcaption>
+          </figure>
+        </div>
+      </div>
+
       <a class="back-link" href={`${base}/`}>
         <Icon name="arrowLeft" size={18} />
         Zurück zur Startseite
@@ -104,6 +130,56 @@ const photos: Photo[] = [
     font-size: 0.82rem;
     line-height: 1.35;
     color: var(--ink-soft);
+  }
+
+  .hof-event {
+    margin-top: clamp(2.4rem, 6vw, 4rem);
+  }
+
+  .hof-event__title {
+    font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+  }
+
+  .hof-event__intro {
+    margin-top: 0.6rem;
+    max-width: 62ch;
+    color: var(--ink-soft);
+  }
+
+  .hof-event__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(0.7rem, 2vw, 1.25rem);
+    align-items: start;
+    margin-top: clamp(1.2rem, 3vw, 1.8rem);
+  }
+
+  .hof-event__figure {
+    margin: 0;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .hof-event__figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .hof-event__figure figcaption {
+    padding: 0.55rem 0.75rem 0.7rem;
+    font-size: 0.82rem;
+    line-height: 1.35;
+    color: var(--ink-soft);
+  }
+
+  @media (min-width: 720px) {
+    .hof-event__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (min-width: 900px) {
